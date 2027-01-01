@@ -1,0 +1,8 @@
+[
+  {
+    "name": "示例测试节点（请替换）",
+    "url": "https://api.example.com/v1",
+    "note": "这是 config/sponsors.example.json 的格式示例，不是真实可用节点。复制为 config/sponsors.json 后，请填写你实际测试过的中转站与说明。",
+    "freeTrial": "以站长实际公告为准"
+  }
+]

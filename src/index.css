@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --c-canvas: 244 242 235;
+  --c-surface: 255 254 250;
+  --c-raised: 249 247 240;
+  --c-ink: 16 28 24;
+  --c-muted: 84 99 92;
+  --c-faint: 136 147 141;
+  --c-line: 220 222 213;
+  --c-accent: 10 122 89;
+  --c-accent-ink: 255 255 255;
+  --c-accent-soft: 222 243 232;
+  --c-ok: 10 122 89;
+  --c-ok-soft: 222 243 232;
+  --c-warn: 178 98 12;
+  --c-warn-soft: 251 236 213;
+  --c-danger: 188 52 43;
+  --c-danger-soft: 250 227 223;
+  --c-info: 41 103 205;
+  --c-info-soft: 226 236 252;
+}
+
+.dark {
+  color-scheme: dark;
+  --c-canvas: 7 14 12;
+  --c-surface: 13 23 20;
+  --c-raised: 18 31 27;
+  --c-ink: 236 243 237;
+  --c-muted: 162 178 169;
+  --c-faint: 105 123 114;
+  --c-line: 35 52 45;
+  --c-accent: 101 224 172;
+  --c-accent-ink: 5 25 18;
+  --c-accent-soft: 17 52 40;
+  --c-ok: 101 224 172;
+  --c-ok-soft: 16 51 39;
+  --c-warn: 242 184 92;
+  --c-warn-soft: 61 43 18;
+  --c-danger: 255 121 108;
+  --c-danger-soft: 65 27 23;
+  --c-info: 125 170 255;
+  --c-info-soft: 23 43 78;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: rgb(var(--c-canvas));
+  color: rgb(var(--c-ink));
+  font-family:
+    'Space Grotesk Variable', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei',
+    ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgb(var(--c-accent) / 0.25);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(var(--c-line) / 0.36) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--c-line) / 0.36) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 80%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+}
+
+.field-input {
+  @apply h-[52px] w-full rounded-2xl border border-line bg-raised/70 text-[15px] text-ink placeholder:text-faint/80 transition-colors duration-200 hover:border-muted/50 focus:border-accent focus:bg-surface focus:outline-none focus:ring-4 focus:ring-accent/10;
+}
+
+.glass-card {
+  background:
+    linear-gradient(180deg, rgb(var(--c-ink) / 0.018), transparent 42%),
+    rgb(var(--c-surface));
+}
+
+.poster-stage {
+  position: fixed;
+  left: -12000px;
+  top: 0;
+  width: 1080px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  opacity: 0.55;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-line)) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
