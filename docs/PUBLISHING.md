@@ -1,6 +1,6 @@
 # GitHub 发布命令清单
 
-仓库已在本地完成 `git init`、提交与 `v0.1.0` 标签。本机 `gh auth status` 显示未登录任何 GitHub 主机，因此远程仓库与 Release 需要登录后执行以下命令。**不要把密码或明文 Token 发到聊天、Issue 或提交里。**
+本仓库已发布在 <https://github.com/xiaoguai009/api-endpoint-audit>，`main` 分支、`v0.1.0` 标签与 Release 均已创建。以下命令用于复现发布流程，或把项目发布到你自己的 GitHub 账号、发布后续版本。**不要把密码或明文 Token 发到聊天、Issue 或提交里。**
 
 ## 1. 登录 GitHub CLI
 
@@ -17,7 +17,7 @@ gh auth status
 
 ## 2. 创建公开仓库并推送
 
-在项目根目录执行：
+在项目根目录执行（创建新仓库时使用；已存在的仓库可直接跳到推送步骤）：
 
 ```bash
 gh repo create api-endpoint-audit --public --source=. --remote=origin \
